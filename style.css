@@ -1,0 +1,146 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #1e3c72, #2a5298);
+    color: white;
+    overflow: hidden;
+}
+
+/* Background simbol matematika */
+.math-bg span {
+    position: absolute;
+    font-size: 28px;
+    color: rgba(255,255,255,0.2);
+    animation: float 12s linear infinite;
+}
+
+/* posisi acak */
+.math-bg span:nth-child(1) { left: 10%; animation-duration: 10s; }
+.math-bg span:nth-child(2) { left: 25%; animation-duration: 14s; }
+.math-bg span:nth-child(3) { left: 40%; animation-duration: 12s; }
+.math-bg span:nth-child(4) { left: 60%; animation-duration: 16s; }
+.math-bg span:nth-child(5) { left: 75%; animation-duration: 11s; }
+.math-bg span:nth-child(6) { left: 85%; animation-duration: 13s; }
+.math-bg span:nth-child(7) { left: 50%; animation-duration: 15s; }
+
+/* animasi mengambang + mutar */
+@keyframes float {
+    0% {
+        top: 100%;
+        transform: rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        top: -10%;
+        transform: rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 40px;
+}
+
+/* Judul glow */
+.judul {
+    font-size: 36px;
+    animation: glow 2s infinite alternate;
+}
+
+.subjudul {
+    margin-top: 10px;
+}
+
+/* efek glow */
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #fff;
+    }
+    to {
+        text-shadow: 0 0 20px #00f2fe;
+    }
+}
+
+/* Container */
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.9);
+    color: #333;
+    width: 260px;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    animation: fadeUp 1s ease forwards;
+}
+
+/* delay biar muncul satu-satu */
+.delay1 { animation-delay: 0.3s; }
+.delay2 { animation-delay: 0.6s; }
+.delay3 { animation-delay: 0.9s; }
+
+/* animasi muncul */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Rumus efek */
+.rumus {
+    font-weight: bold;
+    margin-top: 10px;
+    animation: munculRumus 2s infinite alternate;
+}
+
+@keyframes munculRumus {
+    from { opacity: 0.5; }
+    to { opacity: 1; transform: scale(1.1); }
+}
+
+/* Hover */
+.card:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+    .card {
+        width: 90%;
+    }
+
+    .judul {
+        font-size: 26px;
+    }
+}
